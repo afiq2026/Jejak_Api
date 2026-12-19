@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEJAK API — Ketika Hutan Kehilangan Napas</title>
+<style>
+:root{--ink:#17251e;--forest:#173f2d;--leaf:#8dbb73;--lime:#d6ef9b;--cream:#f4f1e7;--paper:#fffdf7;--orange:#e8793f;--muted:#68756b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit}.nav{position:sticky;top:0;z-index:10;background:#173f2deF;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(18px,5vw,70px);backdrop-filter:blur(12px)}.brand{font-weight:900;letter-spacing:.13em}.nav small{opacity:.75}.nav a{font-size:.85rem;text-decoration:none;margin-left:18px;opacity:.9}
+.hero{min-height:88vh;background:linear-gradient(90deg,#10271deF 0%,#10271d99 52%,#10271d22 100%),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff;display:flex;align-items:center;padding:9vh clamp(22px,9vw,140px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff33;border-radius:50%;right:8%;bottom:-170px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff08}
+.kicker{color:var(--lime);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:800}.hero h1{font-size:clamp(3rem,8vw,7.5rem);line-height:.92;max-width:850px;margin:20px 0}.hero p{font-size:clamp(1rem,1.5vw,1.25rem);max-width:590px;color:#e5ece4}.hero .cta{display:inline-block;margin-top:24px;padding:13px 21px;border-radius:999px;background:var(--lime);color:var(--forest);font-weight:800;text-decoration:none}
+section{padding:90px clamp(22px,9vw,140px)}.eyebrow{color:#52774e;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:900}.section-title{font-size:clamp(2rem,4.5vw,4.2rem);line-height:1.05;max-width:800px;margin:12px 0 22px;letter-spacing:-.04em}.lead{font-size:1.15rem;max-width:760px;color:#526057}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}.quote{background:var(--forest);color:white;padding:36px;border-radius:4px 48px 4px 4px;font-size:1.45rem;line-height:1.35}.quote span{display:block;color:var(--lime);font-size:.8rem;margin-top:22px;letter-spacing:.12em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.stat{padding:20px;background:#e6e9d9;border-radius:14px}.stat b{font-size:1.8rem;display:block;color:var(--forest)}.stat small{color:var(--muted)}
+.dark{background:var(--forest);color:#fff}.dark .eyebrow{color:var(--lime)}.dark .lead{color:#d2ddd2}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}.story{min-height:260px;padding:26px;background:#244e39;border:1px solid #ffffff24;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between}.story .num{color:var(--lime);font-size:.8rem;letter-spacing:.15em}.story h3{font-size:1.55rem;line-height:1.1;margin:16px 0 8px}.story p{color:#d1ddd2;margin:0}
+.interactive{background:#e9eddf}.scenario{margin-top:35px;background:var(--paper);border-radius:24px;padding:clamp(22px,4vw,42px);box-shadow:0 18px 50px #203a2510}.scenario-top{display:flex;justify-content:space-between;gap:20px;align-items:center}.pill{font-size:.75rem;background:#e5efd8;color:#345b37;border-radius:999px;padding:7px 12px;font-weight:800}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}.choice{border:1px solid #d6ddce;background:#fff;border-radius:14px;padding:17px;text-align:left;font:inherit;cursor:pointer;transition:.2s}.choice:hover{border-color:#54814d;transform:translateY(-2px)}.choice strong{display:block;margin-bottom:5px}.feedback{margin-top:18px;padding:18px;border-radius:14px;background:#edf2e5;display:none}.feedback.show{display:block}.progress{height:7px;background:#dce3d4;border-radius:99px;overflow:hidden;margin-top:15px}.progress span{display:block;height:100%;width:0;background:#5d8b4c;transition:.3s}
+.mapbox{margin-top:30px;background:#183d2c;border-radius:24px;padding:22px;color:white;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.mapart{min-height:260px;border-radius:18px;background:radial-gradient(ellipse at 30% 40%,#4b7a4d 0 8%,transparent 9%),radial-gradient(ellipse at 70% 65%,#e8793f 0 2%,transparent 3%),radial-gradient(ellipse at 60% 20%,#e8793f 0 2%,transparent 3%),linear-gradient(135deg,#315e40,#193c2b);position:relative;overflow:hidden}.mapart:before{content:"";position:absolute;inset:10% 18%;border:2px dashed #d6ef9b88;border-radius:48% 35% 50% 42%;transform:rotate(-18deg)}.hotspot{position:absolute;width:14px;height:14px;border-radius:50%;background:#ff9a57;box-shadow:0 0 0 8px #ff9a5733;cursor:pointer}.hotspot.one{left:28%;top:38%}.hotspot.two{left:67%;top:58%}.hotspot.three{left:53%;top:22%}.mapnote{font-size:.85rem;color:#d4dfd4}.mapbox h3{font-size:1.7rem;line-height:1.1}.mapinfo{min-height:55px;color:var(--lime);font-size:.9rem;margin-top:14px}
+.faith{background:var(--paper)}.verse{border-left:4px solid var(--orange);padding:18px 24px;background:#f4f0e5;margin:24px 0;max-width:800px}.verse b{display:block;color:var(--forest);font-size:1.1rem;margin-bottom:8px}
+.quiz{background:#dce8cf}.quiz-card{max-width:800px;background:white;border-radius:22px;padding:clamp(22px,4vw,40px);margin-top:30px}.quiz-options{display:grid;gap:10px;margin:20px 0}.quiz-options button{padding:14px 16px;border-radius:12px;border:1px solid #d8dfd2;background:#fff;text-align:left;font:inherit;cursor:pointer}.quiz-options button:hover{background:#eff5e8}.quiz-result{font-weight:800;color:#315b35;min-height:30px}
+.commit{background:#172f24;color:white}.commit .lead{color:#cbd8cb}.checks{display:grid;gap:12px;margin:28px 0;max-width:750px}.checks label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #ffffff33;border-radius:12px;cursor:pointer}.checks input{margin-top:6px;accent-color:#b9df8a;transform:scale(1.2)}.counter{color:var(--lime);font-weight:800}
+footer{padding:35px clamp(22px,9vw,140px);background:#10251b;color:#c8d4c8;font-size:.85rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.nav nav{display:none}.hero{min-height:78vh}.split,.mapbox{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}.story{min-height:190px}.stats{grid-template-columns:1fr}.choices{grid-template-columns:1fr}section{padding-top:68px;padding-bottom:68px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="brand">JEJAK API<span style="color:#d6ef9b">.</span></div><nav><a href="#cerita">Cerita</a><a href="#pilihan">Simulasi</a><a href="#iman">Perspektif Islam</a><a href="#aksi">Aksi</a></nav><small>Ruang belajar karhutla</small></header>
+<main>
+<section class="hero">
+ <div><div class="kicker">Sebuah cerita tentang manusia dan hutan</div><h1>KETIKA<br>HUTAN<br>KEHILANGAN<br><span style="color:#d6ef9b">NAPAS.</span></h1><p>Karhutla bukan sekadar berita tentang api. Ia adalah cerita tentang keputusan manusia, alam yang terluka, dan tanggung jawab yang sering kita lupakan.</p><a class="cta" href="#cerita">Masuk ke dalam cerita ↓</a></div>
+</section>
+<section id="cerita">
+ <div class="split"><div><div class="eyebrow">01 / Lihat lebih dekat</div><h2 class="section-title">Api mungkin terlihat jauh. Dampaknya tidak.</h2><p class="lead">Kebakaran hutan dan lahan (karhutla) dapat merusak ekosistem, mengganggu kesehatan, menghambat aktivitas, dan memengaruhi kehidupan masyarakat. Dampaknya tidak berhenti ketika api padam.</p><p>Karhutla bisa dipicu faktor alam, tetapi aktivitas manusia—termasuk pembukaan lahan dengan cara membakar—dapat memperbesar risiko dan membuat kebakaran sulit dikendalikan.</p><div class="stats"><div class="stat"><b>Udara</b><small>Kabut asap dan gangguan kualitas udara</small></div><div class="stat"><b>Hutan</b><small>Habitat dan keanekaragaman hayati terancam</small></div><div class="stat"><b>Warga</b><small>Kesehatan dan kegiatan sehari-hari terdampak</small></div></div></div>
+ <div class="quote">“Ketika hutan terbakar, yang hilang bukan hanya pepohonan. Ada ruang hidup, keseimbangan, dan masa depan yang ikut dipertaruhkan.”<span>— Catatan JEJAK API</span></div></div>
+</section>
+<section class="dark" id="cerita-lanjut">
+ <div class="eyebrow">02 / Di balik asap</div><h2 class="section-title">Bencana alam, atau juga cermin perilaku manusia?</h2><p class="lead">Makalah ini mengajak kita melihat karhutla bukan hanya sebagai peristiwa lingkungan, tetapi juga sebagai persoalan moral: bagaimana manusia menggunakan amanahnya sebagai penjaga bumi?</p>
+ <div class="story-grid">
+  <article class="story"><div class="num">01 — PENYEBAB</div><div><h3>Keputusan kecil, risiko besar.</h3><p>Pembukaan lahan dengan api, kelalaian, dan pengelolaan lahan yang buruk dapat berubah menjadi bencana.</p></div></article>
+  <article class="story"><div class="num">02 — DAMPAK</div><div><h3>Asap tak mengenal batas.</h3><p>Gangguan kesehatan, kerusakan habitat, kerugian ekonomi, dan terganggunya kehidupan sosial.</p></div></article>
+  <article class="story"><div class="num">03 — TANGGUNG JAWAB</div><div><h3>Bumi bukan warisan untuk dihabiskan.</h3><p>Manusia punya tanggung jawab untuk mencegah kerusakan dan memulihkan lingkungan.</p></div></article>
+ </div>
+</section>
+<section class="interactive" id="pilihan">
+ <div class="eyebrow">03 / Coba ambil keputusan</div><h2 class="section-title">Satu situasi. Dua pilihan.</h2><p class="lead">Bayangkan kamu menjadi bagian dari kelompok warga yang sedang membuka lahan. Apa keputusanmu?</p>
+ <div class="scenario"><div class="scenario-top"><div><span class="pill">SIMULASI INTERAKTIF</span><h3 style="font-size:1.7rem;margin:14px 0 5px">Lahan harus segera dibuka.</h3><p style="margin:0;color:#68756b">Ada yang mengusulkan membakar semak agar pekerjaan cepat selesai. Cuaca sedang panas dan angin cukup kencang.</p></div><div style="font-size:2.5rem">🌳</div></div>
+ <div class="choices"><button class="choice" onclick="choose(0)"><strong>🔥 Pilihan A — Bakar saja.</strong>Lebih cepat, tetapi api berisiko menyebar dan sulit dikendalikan.</button><button class="choice" onclick="choose(1)"><strong>🌱 Pilihan B — Cari cara tanpa bakar.</strong>Gunakan metode pembukaan lahan yang lebih aman dan sesuai aturan.</button></div>
+ <div class="feedback" id="feedback"></div><div class="progress"><span id="bar"></span></div><p style="font-size:.8rem;color:#68756b;margin-bottom:0">Simulasi ini untuk refleksi, bukan panduan teknis membuka lahan.</p></div>
+</section>
+<section>
+ <div class="split"><div><div class="eyebrow">04 / Kenali tanda risikonya</div><h2 class="section-title">Hutan bukan sekadar warna hijau di peta.</h2><p class="lead">Titik panas atau *hotspot* dapat menjadi petunjuk awal adanya anomali panas. Namun, hotspot bukan bukti otomatis bahwa suatu lokasi sedang mengalami kebakaran. Informasi perlu diverifikasi oleh pihak berwenang.</p><p>Sentuh titik pada ilustrasi untuk melihat contoh informasi yang perlu diperiksa.</p></div>
+ <div class="mapbox"><div class="mapart"><button class="hotspot one" aria-label="Titik A" onclick="hot(1)"></button><button class="hotspot two" aria-label="Titik B" onclick="hot(2)"></button><button class="hotspot three" aria-label="Titik C" onclick="hot(3)"></button></div><div><span class="pill">PETA ILUSTRASI</span><h3>Jangan langsung menyimpulkan.</h3><p class="mapnote">Titik berwarna jingga adalah penanda simulasi, bukan data kebakaran aktual.</p><div class="mapinfo" id="mapinfo">Pilih salah satu titik pada peta.</div></div></div></div>
+</section>
+<section class="faith" id="iman">
+ <div class="eyebrow">05 / Melihat dari perspektif Islam</div><h2 class="section-title">Menjaga bumi juga bagian dari tanggung jawab iman.</h2><p class="lead">Dalam perspektif Islam, manusia diberi amanah sebagai khalifah di bumi. Amanah itu bukan izin untuk mengeksploitasi, melainkan tanggung jawab untuk menjaga kehidupan dan menghindari kerusakan.</p>
+ <div class="verse"><b>QS. Ar-Rum: 41</b>Ayat ini mengingatkan bahwa kerusakan di darat dan laut berkaitan dengan perbuatan tangan manusia, agar manusia menyadari akibat perbuatannya.</div>
+ <div class="verse"><b>QS. Al-A’raf: 56</b>Larangan membuat kerusakan di bumi setelah Allah memperbaikinya menjadi landasan etis untuk merawat lingkungan.</div>
+ <div class="verse"><b>Maqashid Syariah dan Fatwa MUI No. 30 Tahun 2016</b>Prinsip perlindungan jiwa (*hifdz an-nafs*) dan tanggung jawab menjaga lingkungan (*hifdz al-bi’ah*) menguatkan pesan bahwa tindakan yang merusak lingkungan dan membahayakan masyarakat harus dicegah.</div>
+ <p><strong>Pertobatan ekologis</strong> berarti mengakui kesalahan, mengubah kebiasaan, dan ikut memperbaiki hubungan manusia dengan alam—bukan berhenti pada rasa bersalah saja.</p>
+</section>
+<section class="quiz">
+ <div class="eyebrow">06 / Uji pemahaman</div><h2 class="section-title">Bukan ujian. Cuma cek apakah pesannya sampai.</h2><p class="lead">Pilih jawaban yang paling tepat.</p>
+ <div class="quiz-card"><div class="pill" id="qcount">PERTANYAAN 1 DARI 3</div><h3 id="question" style="font-size:1.35rem">Apa makna manusia sebagai khalifah dalam konteks lingkungan?</h3><div class="quiz-options" id="options"></div><div class="quiz-result" id="result" aria-live="polite"></div><button class="cta" id="next" onclick="nextQ()" style="border:0;cursor:pointer;display:none">Pertanyaan berikutnya →</button></div>
+</section>
+<section class="commit" id="aksi">
+ <div class="eyebrow">07 / Bawa pulang satu tindakan</div><h2 class="section-title">Pengetahuan baru berarti ketika berubah menjadi tindakan.</h2><p class="lead">Pilih komitmen kecil yang realistis untuk kamu lakukan. Tidak harus langsung besar—yang penting nyata dan konsisten.</p>
+ <div class="checks">
+ <label><input type="checkbox" onchange="countChecks()"> Aku tidak membakar sampah atau vegetasi sembarangan.</label>
+ <label><input type="checkbox" onchange="countChecks()"> Aku akan mencari dan membagikan informasi karhutla dari sumber tepercaya.</label>
+ <label><input type="checkbox" onchange="countChecks()"> Aku ikut menjaga lingkungan sekitar dan mengajak orang lain peduli.</label>
+ <label><input type="checkbox" onchange="countChecks()"> Jika melihat indikasi kebakaran, aku akan menjauh dan melapor kepada pihak berwenang—bukan mendekati api.</label>
+ </div><p class="counter" id="counter">0 dari 4 komitmen dipilih.</p><p style="max-width:700px;color:#cbd8cb">Karhutla adalah persoalan bersama. Pencegahan membutuhkan kepedulian warga, pengelolaan lahan yang bertanggung jawab, penegakan aturan, dan perlindungan terhadap masyarakat serta ekosistem.</p>
+</section>
+</main>
+<footer><strong>JEJAK API · Ketika Hutan Kehilangan Napas</strong><span>Proyek edukasi berdasarkan makalah “Antara Bencana dan Perbuatan Manusia: Mengkritisi Karhutla Lewat Perspektif Agama”.</span></footer>
+<script>
+let choices=0;
+function choose(n){choices++;let f=document.getElementById('feedback');f.classList.add('show');if(n===0){f.innerHTML='<b>Keputusan ini berisiko.</b><br>Pembakaran dapat lepas kendali, merusak ekosistem, dan membahayakan warga. Kecepatan sesaat bisa membawa dampak panjang.'}else{f.innerHTML='<b>Keputusan yang lebih bertanggung jawab.</b><br>Memilih cara tanpa bakar membantu mengurangi risiko karhutla. Pencegahan dimulai dari keputusan sebelum api muncul.'}document.getElementById('bar').style.width=(n===1?'100%':'35%')}
+function hot(n){let msgs={1:'Titik A: periksa waktu pengamatan, tingkat kepercayaan data, dan kondisi lapangan. Jangan simpulkan hanya dari satu penanda.',2:'Titik B: bandingkan dengan informasi resmi dan laporan petugas. Ilustrasi ini tidak menunjukkan lokasi nyata.',3:'Titik C: perubahan cuaca dan kondisi vegetasi dapat memengaruhi risiko. Utamakan informasi dari instansi berwenang.'};document.getElementById('mapinfo').textContent=msgs[n]}
+const qs=[
+{q:'Apa makna manusia sebagai khalifah dalam konteks lingkungan?',o:['Bebas menggunakan alam tanpa batas','Memiliki amanah untuk menjaga bumi','Menyerahkan semua urusan lingkungan kepada orang lain'],a:1,e:'Benar. Khalifah berarti manusia memikul tanggung jawab, bukan memiliki izin untuk merusak.'},
+{q:'Apa yang tepat dipahami dari titik panas (hotspot)?',o:['Pasti ada kebakaran besar','Petunjuk anomali panas yang perlu diverifikasi','Bukti bahwa hutan sudah pulih'],a:1,e:'Tepat. Hotspot adalah indikasi awal, bukan kepastian kebakaran.'},
+{q:'Apa contoh pertobatan ekologis?',o:['Menyesal, lalu mengulangi kebiasaan merusak','Hanya menyalahkan pihak lain','Mengakui dampak, mengubah perilaku, dan ikut memulihkan lingkungan'],a:2,e:'Ya. Pertobatan ekologis perlu tampak dalam perubahan sikap dan tindakan.'}
+];let qi=0,score=0;
+function renderQ(){let q=qs[qi];document.getElementById('qcount').textContent=`PERTANYAAN ${qi+1} DARI ${qs.length}`;document.getElementById('question').textContent=q.q;document.getElementById('result').textContent='';document.getElementById('next').style.display='none';let box=document.getElementById('options');box.innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){let q=qs[qi],buttons=[...document.querySelectorAll('.quiz-options button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#54814d'});if(i===q.a)score++;document.getElementById('result').textContent=(i===q.a?'✓ ':'↗ ')+q.e;let next=document.getElementById('next');next.style.display='inline-block';next.textContent=qi===qs.length-1?'Lihat hasil →':'Pertanyaan berikutnya →'}
+function nextQ(){if(qi<qs.length-1){qi++;renderQ()}else{document.getElementById('qcount').textContent='SELESAI';document.getElementById('question').textContent=`Kamu menjawab benar ${score} dari ${qs.length} pertanyaan.`;document.getElementById('options').innerHTML='';document.getElementById('result').textContent='Terus bawa rasa ingin tahu dan kepedulianmu ke kehidupan sehari-hari.';document.getElementById('next').style.display='none'}}
+function countChecks(){let n=document.querySelectorAll('.checks input:checked').length;document.getElementById('counter').textContent=`${n} dari 4 komitmen dipilih.`}
+renderQ();
+</script>
+</body>
+</html>
